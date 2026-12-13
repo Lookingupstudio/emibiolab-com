@@ -120,7 +120,7 @@ h1{font-weight:500;font-size:clamp(40px,11vw,92px);line-height:.98;letter-spacin
   .hero-testo{padding-bottom:6px}
   .workshop{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px}
   .workshop .elenco{margin-top:30px}
-  .galleria{grid-template-columns:repeat(3,1fr);max-width:var(--largo);margin:0 auto;padding:96px var(--margine) 0}
+  .galleria{grid-template-columns:repeat(2,1fr);max-width:var(--largo);margin:0 auto;padding:96px var(--margine) 0}
   .galleria figure,.galleria .g1,.galleria .g4{grid-column:auto;aspect-ratio:4/5}
   .blocco{padding-top:110px}
   .come,.iscrizione{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px}
