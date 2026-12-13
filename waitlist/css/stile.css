@@ -141,3 +141,6 @@ h1{font-weight:500;font-size:clamp(40px,11vw,92px);line-height:.98;letter-spacin
 .testo-legale ul{padding-left:20px}
 .bozza{display:inline-block;border:1px solid var(--accento);color:var(--accento);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;margin-bottom:24px}
 .segnaposto{color:var(--accento)}
+
+/* riga piccola sotto il grazie: la mail di conferma può finire in Promozioni (Gmail) */
+.nota-posta{font-size:14px;line-height:1.5;color:var(--tenue);margin-top:18px!important;max-width:32em}
