@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the next online workshop · Emi BioLab</title>
+<meta name="description" content="Join the waitlist for the next live online workshop with Emi BioLab: Algae-Based Biomaterials, Making Alginate Yarn, on Google Meet.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://emibiolab.com/">
+<meta name="theme-color" content="#202326">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emi BioLab">
+<meta property="og:url" content="https://emibiolab.com/">
+<meta property="og:title" content="Want to join the next workshop?">
+<meta property="og:description" content="Join the waitlist for the next live online workshop with Emi BioLab: Making Alginate Yarn, on Google Meet.">
+<meta property="og:image" content="https://emibiolab.com/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="emi-crm" content="https://emi-crm.onrender.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23202326%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22none%22 stroke=%22%23E1B3D8%22 stroke-width=%227%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://emi-crm.onrender.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stile.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Emi BioLab","url":"https://emibiolab.com/","email":"emi@emibiolab.com","sameAs":["https://www.instagram.com/emibiolab/"]}
+</script>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="testa">
+    <span class="marchio">Emi BioLab</span>
+  </header>
+
+  <figure class="foto">
+    <picture>
+      <source srcset="img/filato-alginato-rosa.webp" type="image/webp">
+      <img src="img/filato-alginato-rosa.jpg" width="900" height="1350" fetchpriority="high"
+           alt="A hand lifting soft pink and lilac alginate yarn out of a bath">
+    </picture>
+  </figure>
+
+  <div class="testo">
+    <section class="intro">
+      <p class="occhiello">Live online workshop</p>
+      <h1>Want to join the next workshop?</h1>
+      <p class="lead">Join the waitlist for the next edition of <strong>Algae-Based Biomaterials: Making Alginate Yarn</strong>, live with Emi on Google Meet. You will be the first to know when the new date opens.</p>
+    </section>
+
+    <section class="cosa" aria-labelledby="cosa-titolo">
+      <h2 id="cosa-titolo" class="titoletto">In the workshop</h2>
+      <ul>
+        <li>See how an alginate mixture turns from liquid to gel, and why.</li>
+        <li>Make a continuous, flexible algae-based yarn at home, step by step.</li>
+        <li>Learn to read the material: what a stiff, brittle or broken thread is telling you.</li>
+      </ul>
+      <p class="nota">90 minutes, live. In English. No experience needed.</p>
+    </section>
+
+    <section class="iscrizione" aria-labelledby="modulo-titolo">
+      <h2 id="modulo-titolo" class="titoletto">Join the waitlist</h2>
+
+      <!-- Il modulo va al CRM di Emi (POST /api/moduli/lista). Senza JavaScript il CRM rimanda a grazie.html. -->
+      <form id="modulo" class="modulo" action="https://emi-crm.onrender.com/api/moduli/lista" method="post" novalidate>
+        <input type="hidden" name="canale" value="Waitlist online">
+        <input type="hidden" name="_redirect" value="https://emibiolab.com/grazie.html">
+        <div class="trappola" aria-hidden="true">
+          <label for="sito_web">Leave this field empty</label>
+          <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="nome">First name</label>
+          <input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="120" required>
+        </div>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+        </div>
+
+        <label class="consenso" for="consenso">
+          <input type="checkbox" id="consenso" name="consenso" value="1" required>
+          <span>Yes, I want to receive emails from Emi BioLab about the next workshops and news. I can unsubscribe at any time with one click.</span>
+        </label>
+
+        <button type="submit" class="bottone"><span class="bottone-testo">Join the waitlist</span></button>
+        <p class="stato" id="stato" role="status" aria-live="polite"></p>
+        <p class="privacy">Your email stays with Emi BioLab. It is used only to write to you and is never shared.</p>
+      </form>
+
+      <div class="grazie" id="grazie" hidden tabindex="-1">
+        <p class="grazie-titolo">Thank you, you are on the waitlist.</p>
+        <p>We will write to you as soon as the next online workshop date is announced.</p>
+      </div>
+    </section>
+
+    <footer class="piede">
+      <a href="https://www.instagram.com/emibiolab/" rel="noopener">Instagram</a>
+      <a href="mailto:emi@emibiolab.com">emi@emibiolab.com</a>
+      <span>Emi BioLab · Venice, Italy</span>
+    </footer>
+  </div>
+
+</main>
+<script src="js/modulo.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emibiolab.com/sitemap.xml

@@ -1,0 +1,92 @@
+/* Waitlist workshop online · Emi BioLab
+   Stile del sito nuovo: fondo carbone #202326, testo Dust Grey #D5D5D0, Pink Orchid #E1B3D8 solo in pochi punti, Figtree.
+   Niente card, niente box arrotondati, niente testo sopra la foto. */
+:root{
+  --fondo:#202326;
+  --testo:#D5D5D0;
+  --chiaro:#F2F1EE;
+  --tenue:#9a9a95;
+  --linea:rgba(213,213,208,.22);
+  --accento:#E1B3D8;
+  --font:"Figtree",Helvetica,Arial,sans-serif;
+  --margine:clamp(22px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--testo);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+
+/* struttura: telefono = foto in alto, poi il testo; desktop = testo a sinistra, foto a destra ferma */
+.pagina{display:flex;flex-direction:column}
+.foto{order:0;height:42vh;min-height:260px;max-height:420px;overflow:hidden;background:#e9e7ec}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.testo{order:1;padding:28px var(--margine) 36px;display:flex;flex-direction:column;gap:44px}
+
+.testa{padding:16px var(--margine)}
+.marchio{display:inline-block;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--chiaro)}
+
+.occhiello{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accento);margin-bottom:16px}
+h1{font-weight:400;font-size:clamp(40px,10.5vw,76px);line-height:1.02;letter-spacing:-.03em;color:var(--chiaro);margin-bottom:22px;max-width:11em}
+.lead{font-size:18px;line-height:1.55;max-width:32em}
+.lead strong{font-weight:500;color:var(--chiaro)}
+
+.titoletto{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);margin-bottom:14px}
+.cosa ul{list-style:none;max-width:32em}
+.cosa li{padding:12px 0;border-top:1px solid var(--linea)}
+.cosa li:last-child{border-bottom:1px solid var(--linea)}
+.nota{margin-top:14px;font-size:15px;color:var(--tenue)}
+
+/* modulo: solo linee, niente riquadri */
+.modulo{max-width:30em;display:flex;flex-direction:column;gap:22px}
+.campo{display:flex;flex-direction:column;gap:4px}
+.campo label{font-size:14px;color:var(--tenue)}
+.campo input{font:400 18px/1.4 var(--font);color:var(--chiaro);background:transparent;border:0;border-bottom:1px solid rgba(213,213,208,.4);border-radius:0;padding:8px 0 10px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.campo input:focus{border-bottom-color:var(--chiaro)}
+.campo input.errore{border-bottom-color:var(--accento)}
+.campo input:-webkit-autofill{-webkit-text-fill-color:var(--chiaro);-webkit-box-shadow:0 0 0 40px var(--fondo) inset;caret-color:var(--chiaro)}
+
+.consenso{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.consenso input{flex:none;width:20px;height:20px;margin-top:2px;-webkit-appearance:none;appearance:none;border:1px solid rgba(213,213,208,.55);border-radius:0;background:transparent;cursor:pointer;display:grid;place-content:center}
+.consenso input::after{content:"";width:10px;height:10px;background:var(--accento);transform:scale(0);transition:transform .2s}
+.consenso input:checked::after{transform:scale(1)}
+.consenso input:focus-visible{outline:2px solid var(--chiaro);outline-offset:3px}
+.consenso.errore input{border-color:var(--accento)}
+
+.bottone{align-self:flex-start;font:500 16px/1 var(--font);letter-spacing:.01em;color:var(--fondo);background:var(--testo);border:0;border-radius:0;padding:18px 30px;cursor:pointer;transition:background .3s;min-width:200px}
+.bottone:hover{background:#fff}
+.bottone:focus-visible{outline:2px solid var(--chiaro);outline-offset:4px}
+.bottone[disabled]{cursor:wait;background:rgba(213,213,208,.65)}
+.bottone.attesa .bottone-testo::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:puntini 1.4s steps(4,end) infinite}
+@keyframes puntini{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+.stato{font-size:15px;line-height:1.5;min-height:1.5em;max-width:30em}
+.stato.errore{color:var(--accento)}
+.privacy{font-size:13px;color:var(--tenue);margin-top:-8px}
+
+.grazie{max-width:30em;padding:22px 0;border-top:1px solid var(--accento);outline:none}
+.grazie-titolo{font-size:26px;line-height:1.25;color:var(--chiaro);margin-bottom:10px;letter-spacing:-.01em}
+
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.piede{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--tenue);padding-top:8px}
+.piede a{text-decoration:none;border-bottom:1px solid var(--linea);transition:color .3s,border-color .3s}
+.piede a:hover{color:var(--chiaro);border-bottom-color:var(--accento)}
+
+@media (min-width:900px){
+  .pagina{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"testa foto" "testo foto";min-height:100vh}
+  .testa{grid-area:testa;padding:30px var(--margine) 0}
+  .foto{grid-area:foto;position:sticky;top:0;height:100vh;max-height:none;align-self:start}
+  .foto img{object-position:50% 35%}
+  .testo{grid-area:testo;padding:30px var(--margine) 40px;gap:56px;justify-content:space-between}
+  .marchio{font-size:15px}
+  .intro{padding-top:6vh}
+  h1{font-size:clamp(52px,5.4vw,84px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* pagina di grazie (senza foto) */
+.pagina-sola{display:flex!important;flex-direction:column;min-height:100vh}
+.pagina-sola .testo{flex:1;justify-content:space-between}
+.lead a{color:var(--chiaro);text-underline-offset:4px}
