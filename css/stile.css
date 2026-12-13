@@ -29,8 +29,9 @@ h1{font-weight:500;font-size:clamp(40px,11vw,92px);line-height:.98;letter-spacin
 .titoletto{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accento);margin-bottom:22px}
 
 /* bottone principale: chiaro sul carbone, ben visibile */
-.bottone{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--fondo);background:var(--chiaro);border:0;border-radius:0;padding:21px 34px;cursor:pointer;transition:background .3s,color .3s}
-.bottone:hover{background:var(--accento)}
+.bottone{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 var(--font);letter-spacing:0;text-transform:none;text-decoration:none;color:var(--fondo);background:#D5D5D0;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:background .3s,color .3s}
+.bottone i{font-style:normal;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bottone:hover{background:#fff}.bottone:hover i{transform:translateX(4px);color:#E1B3D8}
 .bottone:focus-visible{outline:2px solid var(--accento);outline-offset:4px}
 
 /* hero: telefono = titolo, frasi e bottone, poi la foto; desktop = testo a sinistra, foto a destra */
@@ -90,8 +91,8 @@ h1{font-weight:500;font-size:clamp(40px,11vw,92px);line-height:.98;letter-spacin
 .privacy{font-size:14px;color:var(--tenue);margin-top:-14px;padding-left:32px}
 .privacy a{color:var(--testo);text-underline-offset:3px}
 
-.bottone-modulo{align-self:stretch;margin-top:4px}
-.bottone[disabled]{cursor:wait;background:rgba(242,241,238,.6)}
+.bottone-modulo{align-self:flex-start;margin-top:4px}
+.bottone[disabled]{cursor:wait;background:rgba(213,213,208,.6)}
 .bottone.attesa .bottone-testo::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:puntini 1.4s steps(4,end) infinite}
 @keyframes puntini{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
