@@ -51,6 +51,12 @@
     dati.set('nome', nome.value.trim());
     dati.set('email', emailPulita);
     dati.set('canale', form.canale.value);
+    dati.set('waitlist', form.waitlist.value);
+    dati.set('paese', form.paese.value.trim());
+    var quando = form.querySelector('input[name="quando"]:checked');
+    var esperienza = form.querySelector('input[name="esperienza"]:checked');
+    dati.set('quando', quando ? quando.value : '');
+    dati.set('esperienza', esperienza ? esperienza.value : '');
     dati.set('consenso', '1');
     dati.set('sito_web', form.sito_web.value);
 
@@ -69,17 +75,31 @@
       .then(function (r) {
         if (r.ok) {
           form.hidden = true;
+          var t = document.getElementById('modulo-titolo'); if (t) t.hidden = true;
           grazie.hidden = false;
           grazie.focus();
+          grazie.scrollIntoView({ block: 'center' });
           return;
         }
-        if (r.codice === 400) { segna(email, true); mostra('This email does not look right. Please check it and try again.', true); }
+        if (r.codice === 400) mostra('Please check your email address and the consent box, then try again.', true);
         else if (r.codice === 429) mostra('Too many attempts from this connection. Please try again in a few minutes.', true);
         else mostra(ERRORE, true);
       })
       .catch(function () { mostra(ERRORE, true); })
       .then(function () { clearTimeout(lento); clearTimeout(limite); if (!grazie.hidden) return; attesa(false); });
   });
+
+  // bottone fisso sul telefono: si vede solo quando né il bottone in alto né il modulo sono sullo schermo
+  var fisso = document.querySelector('.bottone-fisso');
+  var visibili = new Set();
+  if (fisso && window.IntersectionObserver) {
+    var guarda = [document.querySelector('.hero .bottone'), document.getElementById('join')];
+    var oss = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) { if (v.isIntersecting) visibili.add(v.target); else visibili.delete(v.target); });
+      fisso.classList.toggle('via', visibili.size > 0);
+    });
+    guarda.forEach(function (el) { if (el) oss.observe(el); });
+  } else if (fisso) fisso.classList.add('via');
 
   // se si corregge un campo, si toglie il segno di errore
   form.addEventListener('input', function (e) {
