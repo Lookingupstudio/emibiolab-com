@@ -1,0 +1,46 @@
+/* Dettagli presi dal sito nuovo (Mattia 14/12/2026): filo ondulato rosa che si disegna e ondeggia accanto ai titoletti,
+   lettere del titolo che si accendono, sezioni che entrano piano, luci morbide nello sfondo, foto che respirano al passaggio.
+   Tutto parte solo con html.anima (messo da js/dettagli.js): senza JavaScript la pagina resta intera e ferma. */
+:root{--filo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23E1B3D8' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* filo accanto ai titoletti */
+.titoletto{display:flex;align-items:flex-start;gap:14px;font-size:14px;line-height:1.5;letter-spacing:.1em}
+.titoletto::before,.titolo-modulo::before,.grazie::before{content:"";flex:none;display:block;width:52px;height:10px;background:var(--filo) repeat-x 0 50%/24px 10px;animation:filoScorre 2.4s linear infinite}
+.titoletto::before{margin-top:.4em}
+.titolo-modulo::before{width:104px;margin-bottom:22px}
+.grazie{border-top:0}
+.grazie::before{width:104px;margin-bottom:20px}
+@keyframes filoScorre{to{background-position:24px 50%}}
+.anima .entra .titoletto::before,.anima .entra .titolo-modulo::before{width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1) .25s}
+.anima .entra.visto .titoletto::before{width:52px}
+.anima .entra.visto .titolo-modulo::before{width:104px}
+
+/* luci morbide dietro la pagina */
+html{background:var(--fondo)}
+body{background:transparent}
+.luci{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.luci div{position:absolute;inset:-20%;background:
+  radial-gradient(40% 35% at 22% 30%,rgba(225,179,216,.15),transparent 70%),
+  radial-gradient(45% 40% at 78% 65%,rgba(183,198,195,.13),transparent 70%),
+  radial-gradient(35% 30% at 55% 15%,rgba(168,161,187,.11),transparent 70%),#202326;animation:luciMuove 26s ease-in-out infinite alternate}
+@keyframes luciMuove{to{transform:translate3d(4%,-3%,0) rotate(6deg) scale(1.08)}}
+
+/* titolo che si accende lettera per lettera */
+h1 .parola{white-space:nowrap}
+h1 .lettera{display:inline-block;font-style:normal;color:rgba(213,213,208,.25);transition:color .5s ease calc(var(--i)*30ms + .3s)}
+.pronto h1 .lettera{color:var(--chiaro)}
+
+/* sezioni che entrano */
+.anima .entra{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.anima .entra.visto{opacity:1;transform:none}
+
+/* foto */
+.hero-foto img,.galleria img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.hero-foto:hover img,.galleria figure:hover img{transform:scale(1.035)}}
+
+@media (prefers-reduced-motion:reduce){
+  .anima .entra{opacity:1;transform:none}
+  .anima .entra .titoletto::before{width:52px}
+  .anima .entra .titolo-modulo::before{width:104px}
+  h1 .lettera{color:var(--chiaro)}
+}
