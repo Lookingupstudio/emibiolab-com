@@ -66,7 +66,7 @@
         <li>How to read failures: stiff, brittle or broken threads</li>
         <li>How to dry, keep and use your yarn</li>
       </ul>
-      <p class="fatti">Online · live &nbsp;/&nbsp; 90 minutes &nbsp;/&nbsp; Beginner, no experience needed &nbsp;/&nbsp; In English</p>
+      <p class="fatti">Online · live &nbsp;/&nbsp; 90 minutes &nbsp;/&nbsp; No previous experience required &nbsp;/&nbsp; In English</p>
     </div>
   </section>
 
@@ -133,10 +133,20 @@
         <label><input type="radio" name="esperienza" value="a-little"><span>A little</span></label>
         <label><input type="radio" name="esperienza" value="beginner"><span>Not yet, I’m a beginner</span></label>
       </fieldset>
+      <fieldset class="scelte">
+        <legend>Would you be interested in other material exploration workshops by Emi BioLab? <span class="facoltativo">(optional)</span></legend>
+        <label><input type="radio" name="altri" value="yes"><span>Yes</span></label>
+        <label><input type="radio" name="altri" value="maybe"><span>Maybe</span></label>
+        <label><input type="radio" name="altri" value="not-now"><span>Not at the moment</span></label>
+      </fieldset>
 
       <div class="consenso">
         <input type="checkbox" id="consenso" name="consenso" value="1" required>
-        <label for="consenso">I agree to receive emails from Emi BioLab about upcoming workshop dates and announcements. I can unsubscribe at any time.</label>
+        <label for="consenso">I want to join the waitlist and receive emails about the Algi Yarn Online Workshop dates and priority registration. I can unsubscribe at any time.</label>
+      </div>
+      <div class="consenso">
+        <input type="checkbox" id="newsletter" name="newsletter" value="1">
+        <label for="newsletter">I’d also like to receive the Emi BioLab newsletter, with news and other workshops. <span class="facoltativo">(optional)</span></label>
       </div>
       <p class="privacy">Read our <a href="privacy.html">Privacy Policy</a>.</p>
 
@@ -146,10 +156,20 @@
 
     <div class="grazie" id="grazie" hidden tabindex="-1">
       <p class="grazie-titolo">You’re on the list!</p>
-      <p>Thank you for your interest in the Algi Yarn Online Workshop.</p>
-      <p>You’ll be among the first to hear about upcoming dates and receive 48-hour priority access to registration before public announcements.</p>
+      <p>Thank you for joining the Algi Yarn Workshop waitlist.</p>
+      <p>Check your inbox for a confirmation email. I’ll be in touch when priority registration opens.</p>
       <p class="nota-posta">Can’t find our email? Check your Promotions tab and move it to Primary, so you won’t miss the next date.</p>
     </div>
+  </section>
+
+  <section class="blocco come" aria-labelledby="sapere-titolo">
+    <h2 id="sapere-titolo" class="titoletto">A few things to know</h2>
+    <ul class="elenco">
+      <li>Joining the waitlist is free and does not commit you to purchasing a workshop place.</li>
+      <li>You’ll receive 48-hour priority access before public registration opens.</li>
+      <li>Priority access gives you the opportunity to register before general registration. Workshop places are limited and are not guaranteed until your booking is confirmed.</li>
+      <li>You’ll receive an email with all the registration details when enrolment opens.</li>
+    </ul>
   </section>
 
 </main>
@@ -164,6 +184,6 @@
 <a class="bottone bottone-fisso via" href="#join" aria-hidden="true" tabindex="-1">Join the waitlist <i>→</i></a>
 
 <script src="js/dettagli.js?v=1"></script>
-<script src="js/modulo.js?v=2" defer></script>
+<script src="js/modulo.js?v=3" defer></script>
 </body>
 </html>

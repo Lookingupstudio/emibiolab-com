@@ -40,7 +40,7 @@
     segna(nome, !nome.value.trim()); if (!nome.value.trim()) problemi.push('your first name');
     segna(email, !EMAIL_OK.test(emailPulita)); if (!EMAIL_OK.test(emailPulita)) problemi.push('a valid email');
     consenso.closest('.consenso').classList.toggle('errore', !consenso.checked);
-    if (!consenso.checked) problemi.push('your consent to receive emails');
+    if (!consenso.checked) problemi.push('your consent to join the waitlist');
     if (problemi.length) {
       mostra('Please add ' + problemi.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.', true);
       (form.querySelector('.errore input, input.errore') || nome).focus();
@@ -57,7 +57,10 @@
     var esperienza = form.querySelector('input[name="esperienza"]:checked');
     dati.set('quando', quando ? quando.value : '');
     dati.set('esperienza', esperienza ? esperienza.value : '');
+    var altri = form.querySelector('input[name="altri"]:checked');
+    dati.set('altri', altri ? altri.value : '');
     dati.set('consenso', '1');
+    dati.set('newsletter', form.newsletter.checked ? '1' : '');
     dati.set('sito_web', form.sito_web.value);
 
     attesa(true);
