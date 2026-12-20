@@ -85,3 +85,8 @@
 @media (min-width:900px){.info{grid-template-columns:repeat(3,1fr)}}
 .numeri li:last-child b{font-size:clamp(20px,2.2vw,24px)}
 .recensioni a{color:var(--testo);text-underline-offset:4px}
+.pagamento-stripe{padding:24px 0;min-height:120px}
+.pagamento-stato{color:var(--tenue);font-size:15px}
+.pagamento-stato.errore{color:var(--chiaro)}
+.pagamento-stato a{color:inherit}
+.pagato{padding:10px 0 30px}

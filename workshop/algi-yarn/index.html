@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../waitlist/css/stile.css?v=3">
 <link rel="stylesheet" href="../../waitlist/css/dettagli.css?v=1">
-<link rel="stylesheet" href="workshop.css?v=6">
+<link rel="stylesheet" href="workshop.css?v=7">
 </head>
 <body>
 <!-- Pagina del workshop Algi Yarn (Mattia 20/12/2026): stile della waitlist, testi di Emi della mail del 19/12.
@@ -159,6 +159,10 @@
            Prezzo per data: €149, ultimi 2 posti €169; con il link della waitlist €135 per 48 ore.
            "Choose" apre sotto la data il pagamento Stripe incorporato (per ora un segnaposto). -->
       <ul class="date" id="date"></ul>
+      <div class="pagato" id="pagato" hidden tabindex="-1">
+        <p class="lead">Thank you, your place is booked.</p>
+        <p class="testo">You'll receive a confirmation by email in a few minutes, and the materials list and Google Meet link before the workshop. Any question: <a href="mailto:emi@emibiolab.com">emi@emibiolab.com</a></p>
+      </div>
       <p class="sicuro">Secure payment by Stripe. Card details never touch this site.</p>
       <p class="testo">After booking you'll receive the Google Meet link and the list of materials to prepare at home.</p>
     </div>
@@ -175,6 +179,6 @@
 <a class="bottone bottone-fisso via" href="#book" aria-hidden="true" tabindex="-1">Book your place <i>→</i></a>
 
 <script src="../../waitlist/js/dettagli.js?v=1"></script>
-<script src="workshop.js?v=6"></script>
+<script src="workshop.js?v=7"></script>
 </body>
 </html>

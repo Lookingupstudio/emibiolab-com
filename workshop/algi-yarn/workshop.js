@@ -43,7 +43,7 @@
       '<div class="posti" style="--fatto:' + Math.round(x.presi / x.posti * 100) + '%"><i></i></div>' +
       '<p class="posti-testo">' + (finito ? 'Sold out' : restano + (restano === 1 ? ' place' : ' places') + ' left of ' + x.posti) + '</p>' +
       '<div class="pagamento" hidden><p class="pagamento-riepilogo">Algi Yarn Online Workshop · ' + f(d, {day: 'numeric', month: 'long', timeZone: 'Europe/Rome'}) + ' · €' + p.ora + '</p>' +
-      '<div class="pagamento-stripe"><span class="segnaposto">Stripe payment form appears here (email, card, Apple Pay, Google Pay)</span></div></div>' +
+      '<div class="pagamento-stripe"></div></div>' +
       '</li>';
   }).join('');
   /* scegli una data: si apre il pagamento sotto, le altre si attenuano */
@@ -57,7 +57,44 @@
     if (!aperta) {
       li.classList.add('scelta'); li.querySelector('.pagamento').hidden = false;
       b.setAttribute('aria-expanded', 'true'); b.innerHTML = 'Close';
-    }
+      paga(li);
+    } else chiudiPagamento();
+  }
+
+  /* Pagamento Stripe dentro la pagina: il CRM prepara la sessione col prezzo giusto, Stripe disegna il modulo. */
+  var CRM = (document.querySelector('meta[name="emi-crm"]') || {}).content || 'https://emi-crm.onrender.com';
+  var provaCrm = new URLSearchParams(location.search).get('crm');
+  if (provaCrm && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(provaCrm)) CRM = provaCrm;
+  var accesso = new URLSearchParams(location.search).get('accesso') || '';
+  var attivo = null, giro = 0;
+  function stripeJs() {
+    if (window.Stripe) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+  function chiudiPagamento() { giro++; if (attivo) { try { attivo.destroy(); } catch (e) {} attivo = null; } }
+  function paga(li) {
+    chiudiPagamento();
+    var mio = giro, box = li.querySelector('.pagamento-stripe');
+    box.innerHTML = '<p class="pagamento-stato">Loading secure payment…</p>';
+    var risposta = fetch(CRM.replace(/\/$/, '') + '/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({data: li.getAttribute('data-id'), accesso: accesso})})
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.messaggio || ''); return j; }); });
+    Promise.all([risposta, stripeJs()]).then(function (v) {
+      if (mio !== giro) return;
+      var j = v[0];
+      return Stripe(j.chiave).initEmbeddedCheckout({fetchClientSecret: function () { return Promise.resolve(j.client_secret); }})
+        .then(function (c) {
+          if (mio !== giro) { c.destroy(); return; }
+          box.innerHTML = ''; attivo = c; c.mount(box);
+        });
+    }).catch(function (e) {
+      if (mio !== giro) return;
+      box.innerHTML = '<p class="pagamento-stato errore">' + ((e && e.message && !(e instanceof TypeError)) ? e.message : 'Payment could not start.') +
+        ' Please try again in a minute, or write to <a href="mailto:emi@emibiolab.com">emi@emibiolab.com</a>.</p>';
+    });
   }
   /* tieni premuto: il bottone si riempie di rosa, poi vibra (Android) e si apre il pagamento.
      Da tastiera (Invio) si apre subito. Su iPhone la vibrazione non c'è: Safari non la permette. */
@@ -88,5 +125,10 @@
     /* Invio da tastiera (detail 0) oppure "Close": subito */
     if (e.detail === 0 || b.getAttribute('aria-expanded') === 'true') apri(b);
   });
-  /* il prezzo di oggi anche in alto */
+
+  /* ritorno da Stripe dopo il pagamento */
+  if (/[?&]pagato=/.test(location.search)) {
+    var g = document.getElementById('pagato');
+    if (g) { g.hidden = false; el.hidden = true; setTimeout(function () { g.scrollIntoView({block: 'center'}); }, 300); }
+  }
 })();
