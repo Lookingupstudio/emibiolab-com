@@ -102,3 +102,4 @@
 .pagamento-titolo{margin-top:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accento)}
 .pagamento-stripe{padding:16px 0 30px}
 .sicuro a{color:inherit}
+.hero-foto video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
