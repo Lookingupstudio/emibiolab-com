@@ -80,6 +80,7 @@
           form.hidden = true;
           var t = document.getElementById('modulo-titolo'); if (t) t.hidden = true;
           grazie.hidden = false;
+          document.dispatchEvent(new Event('emi:iscritto'));
           grazie.focus();
           grazie.scrollIntoView({ block: 'center' });
           return;
