@@ -84,3 +84,4 @@
 .righe div{grid-template-columns:120px 1fr}
 @media (min-width:900px){.info{grid-template-columns:repeat(3,1fr)}}
 .numeri li:last-child b{font-size:clamp(20px,2.2vw,24px)}
+.recensioni a{color:var(--testo);text-underline-offset:4px}

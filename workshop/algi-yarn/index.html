@@ -131,7 +131,12 @@
       </ul>
       <!-- Recensioni Trustpilot: TrustBox ufficiale (business unit di emibiodesigner.com). Funziona solo dopo aver aggiunto
            emibiolab.com tra i domini nel pannello Trustpilot Business di Emi. -->
-      <div class="recensioni"><span class="segnaposto">Trustpilot reviews appear here</span></div>
+      <div class="recensioni">
+        <!-- TrustBox "Mini" (stelle, punteggio, numero di recensioni), incluso nel piano gratuito -->
+        <div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="67e82b529a66da099d74603e" data-style-height="150px" data-style-width="100%" data-theme="dark">
+          <a href="https://www.trustpilot.com/review/emibiodesigner.com" target="_blank" rel="noopener">Read our reviews on Trustpilot</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -178,6 +183,7 @@
 <a class="bottone bottone-fisso via" href="#book" aria-hidden="true" tabindex="-1">Book your place <i>→</i></a>
 
 <script src="../../waitlist/js/dettagli.js?v=1"></script>
+<script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 <script src="workshop.js?v=6"></script>
 </body>
 </html>
