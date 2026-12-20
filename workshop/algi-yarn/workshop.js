@@ -67,12 +67,15 @@
   if (provaCrm && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(provaCrm)) CRM = provaCrm;
   var accesso = new URLSearchParams(location.search).get('accesso') || '';
   var attivo = null, giro = 0;
+  function carica(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  /* Stripe.js attuale (dal 2026 createEmbeddedCheckoutPage); se non carica, la versione v3 */
   function stripeJs() {
     if (window.Stripe) return Promise.resolve();
-    return new Promise(function (ok, no) {
-      var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = no;
-      document.head.appendChild(s);
-    });
+    return carica('https://js.stripe.com/endive/stripe.js').catch(function () { return carica('https://js.stripe.com/v3/'); });
   }
   function chiudiPagamento() { giro++; if (attivo) { try { attivo.destroy(); } catch (e) {} attivo = null; } }
   function paga(li) {
@@ -85,9 +88,10 @@
     Promise.all([risposta, stripeJs()]).then(function (v) {
       if (mio !== giro) return;
       var j = v[0];
-      return Stripe(j.chiave).initEmbeddedCheckout({fetchClientSecret: function () { return Promise.resolve(j.client_secret); }})
+      var st = Stripe(j.chiave), opzioni = {fetchClientSecret: function () { return Promise.resolve(j.client_secret); }};
+      return Promise.resolve(st.createEmbeddedCheckoutPage ? st.createEmbeddedCheckoutPage(opzioni) : st.initEmbeddedCheckout(opzioni))
         .then(function (c) {
-          if (mio !== giro) { c.destroy(); return; }
+          if (mio !== giro) { try { c.destroy(); } catch (e) {} return; }
           box.innerHTML = ''; attivo = c; c.mount(box);
         });
     }).catch(function (e) {
