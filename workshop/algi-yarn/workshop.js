@@ -149,3 +149,11 @@
     if (g) { g.hidden = false; el.hidden = true; setTimeout(function () { g.scrollIntoView({block: 'center'}); }, 300); }
   }
 })();
+
+/* Video in mezzo alla pagina: si carica e parte solo quando arriva sullo schermo */
+(function () {
+  var v = document.querySelector('.video-loop video'); if (!v) return;
+  function avvia() { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!window.IntersectionObserver) return avvia();
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) avvia(); else if (v.src) v.pause(); }, {rootMargin: '200px 0px'}).observe(v);
+})();
