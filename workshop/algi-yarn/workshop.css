@@ -117,3 +117,8 @@
 .riepilogo-breve{font-size:15px;color:var(--tenue);padding-bottom:4px}.riepilogo-breve b{font-weight:400;color:var(--chiaro)}
 .date li.uno{margin-top:28px;border-top:1px solid rgba(225,179,216,.35)}
 .date li.uno .data-quando{color:var(--chiaro)}
+/* niente linee di separazione in tutta la pagina (Mattia 20/12); la pagina waitlist resta com'è */
+body{--linea:transparent}
+.posti{background:rgba(213,213,208,.18)}
+.date li.uno{border-top:0;margin-top:20px}
+.date li{padding:22px 0}
