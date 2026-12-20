@@ -1,5 +1,28 @@
 /* Pagina workshop Algi Yarn: stile della waitlist (css/stile.css) + video che avanza con lo scroll. Niente card, niente riquadri. */
-.hero .fatti{margin:18px 0 30px}
+.info{display:grid;grid-template-columns:1fr 1fr;margin:30px 0 30px;border-top:1px solid var(--linea);max-width:34em}
+.info div{padding:12px 0;border-bottom:1px solid var(--linea)}
+.info dt,.righe dt{font-size:13px;color:var(--tenue)}
+.info dd{font-size:19px;color:var(--chiaro)}
+/* programma e informazioni pratiche: solo righe sottili */
+.programma{list-style:none;max-width:40em}
+.programma li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linea)}
+.programma li:last-child{border-bottom:1px solid var(--linea)}
+.programma time{font-size:14px;color:var(--accento);padding-top:2px}
+.righe{max-width:40em}
+.righe div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linea)}
+.righe div:last-child{border-bottom:1px solid var(--linea)}
+.righe dd{color:var(--testo)}
+/* chi la conduce */
+.chi-foto{max-width:34em;margin-bottom:26px;aspect-ratio:3/2;overflow:hidden;background:#2a2d30}
+.chi-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+/* domande: si aprono al tocco */
+.domande{max-width:40em;border-top:1px solid var(--linea)}
+.domande details{border-bottom:1px solid var(--linea)}
+.domande summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;position:relative;color:var(--chiaro)}
+.domande summary::-webkit-details-marker{display:none}
+.domande summary::after{content:"+";position:absolute;right:0;top:13px;color:var(--accento);font-size:20px;transition:transform .3s}
+.domande details[open] summary::after{transform:rotate(45deg)}
+.domande details p{padding:0 0 16px;max-width:34em}
 .testo{margin-top:16px;max-width:34em}
 
 /* video: sezione alta, il fotogramma resta fermo sullo schermo e avanza mentre si scorre */
@@ -17,6 +40,7 @@
 .prenota{padding-bottom:20px}
 
 @media (min-width:900px){
+  .info{grid-template-columns:repeat(4,1fr)}
   .prenota{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px}
   .prenota .titolo-modulo{grid-column:1 / -1}
   .prenota-corpo{grid-column:2}
