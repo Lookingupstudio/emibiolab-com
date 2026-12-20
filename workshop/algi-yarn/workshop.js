@@ -141,3 +141,28 @@
     if (g) { g.hidden = false; el.hidden = true; setTimeout(function () { g.scrollIntoView({block: 'center'}); }, 300); }
   }
 })();
+
+/* Striscia: scendendo con la pagina le foto scorrono di lato. I video partono solo quando si vedono. */
+(function () {
+  var sez = document.querySelector('.striscia'), bin = sez && sez.querySelector('.striscia-binario');
+  if (!sez || !bin) return;
+  var vids = [].slice.call(sez.querySelectorAll('video'));
+  function avvia(v) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (window.IntersectionObserver) {
+    var o = new IntersectionObserver(function (vv) {
+      vv.forEach(function (e) { if (e.isIntersecting) avvia(e.target); else if (e.target.src) e.target.pause(); });
+    }, {rootMargin: '0px 200px'});
+    vids.forEach(function (v) { o.observe(v); });
+  } else vids.forEach(avvia);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var attesa = false;
+  function muovi() {
+    attesa = false;
+    var r = sez.getBoundingClientRect(), corsa = sez.offsetHeight - innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / (corsa || 1)));
+    var extra = Math.max(0, bin.scrollWidth - innerWidth);
+    bin.style.transform = 'translate3d(' + (-p * extra).toFixed(1) + 'px,0,0)';
+  }
+  addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(muovi); } }, {passive: true});
+  addEventListener('resize', muovi); muovi();
+})();
