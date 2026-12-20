@@ -89,6 +89,4 @@
     if (e.detail === 0 || b.getAttribute('aria-expanded') === 'true') apri(b);
   });
   /* il prezzo di oggi anche in alto */
-  var p0 = prezzo(DATE[0]), top = document.querySelector('.info .prezzo-ora');
-  if (top) top.textContent = '€' + p0.ora;
 })();

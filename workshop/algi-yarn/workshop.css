@@ -68,3 +68,19 @@
 .scegli.lascia::before{transform:scaleX(0);transition:transform .25s ease-out}
 .scegli.fatto{background:var(--accento);transform:scale(.97);transition:transform .15s}
 .scegli.premuto{transform:scale(.98);transition:transform .2s}
+
+/* niente lineette davanti agli elenchi (Mattia 20/12) */
+.elenco li{padding-left:0}
+.elenco li::before{display:none}
+/* badge piccolo sopra la durata */
+.info dd{position:relative}
+.badge{display:inline-block;vertical-align:super;font-size:11px;line-height:1;letter-spacing:.04em;color:var(--fondo);background:var(--accento);border-radius:999px;padding:4px 7px;margin-left:4px}
+/* numeri dei partecipanti */
+.numeri{list-style:none;display:grid;grid-template-columns:1fr;max-width:40em;border-top:1px solid var(--linea)}
+.numeri li{padding:16px 0;border-bottom:1px solid var(--linea);display:flex;align-items:baseline;gap:12px}
+.numeri b{font-weight:500;font-size:clamp(28px,4vw,40px);color:var(--chiaro);line-height:1}
+.numeri span{color:var(--tenue)}
+.recensioni{margin-top:30px;font-size:15px}
+.righe div{grid-template-columns:120px 1fr}
+@media (min-width:900px){.info{grid-template-columns:repeat(3,1fr)}}
+.numeri li:last-child b{font-size:clamp(20px,2.2vw,24px)}
