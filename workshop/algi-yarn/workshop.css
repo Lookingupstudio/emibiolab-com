@@ -27,23 +27,32 @@
 
 /* prenota */
 .date{list-style:none;max-width:40em}
-.date li{padding:18px 0 16px;border-top:1px solid var(--linea)}
-.data-riga{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(18px,2vw,22px);color:var(--chiaro)}
-.data-riga small{display:block;font-size:14px;color:var(--tenue);margin-top:2px}
+.date li{padding:18px 0 16px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr auto;column-gap:16px;
+  grid-template-areas:"q p" "barra barra" "t t" "b b" "pay pay"}
+.data-quando{grid-area:q}.data-prezzo{grid-area:p;text-align:right}.date li>.bottone{grid-area:b;margin-top:14px}
+.posti{grid-area:barra}.posti-testo{grid-area:t}.pagamento{grid-area:pay}
+.data-quando{font-size:clamp(19px,2vw,23px);color:var(--chiaro)}
+.date li small{display:block;font-size:13px;color:var(--tenue);margin-top:3px}
+.data-prezzo{font-size:22px;color:var(--chiaro)}
+.data-prezzo small{font-size:12px}
+.date.con-scelta li:not(.scelta){opacity:.45;transition:opacity .4s}
+.date li.finita .data-quando{color:var(--tenue)}
+.bottone.chiaro{background:transparent;color:var(--testo);border:1px solid rgba(213,213,208,.4)}
+/* pagamento sotto la data scelta */
+.pagamento{padding:22px 0 6px}
+.pagamento-riepilogo{font-size:15px;color:var(--chiaro);padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.pagamento-stripe{padding:40px 0;text-align:left;font-size:15px}
+.sicuro{font-size:13px;color:var(--tenue);margin-top:18px}
 /* barra rosa dei posti presi */
 .posti{height:3px;background:var(--linea);margin-top:16px;overflow:hidden}
 .posti i{display:block;height:100%;width:var(--fatto);background:var(--accento);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .posti-testo{font-size:13px;color:var(--tenue);margin-top:8px}
-/* i tre prezzi: quello di adesso in evidenza */
-.lotti{list-style:none;max-width:40em;margin-top:28px}
-.lotti li{display:flex;justify-content:space-between;padding:10px 0;font-size:15px;color:var(--tenue);border-bottom:1px solid var(--linea)}
-.lotti li.ora{color:var(--chiaro);font-size:17px}
-.lotti li.ora b{color:var(--accento)}
-.lotti b{font-weight:500}
 .date li:last-child{border-bottom:1px solid var(--linea)}
 .prenota{padding-bottom:20px}
 
 @media (min-width:900px){
+  .date li{grid-template-columns:1fr auto auto;grid-template-areas:"q p b" "barra barra barra" "t t t" "pay pay pay";align-items:center}
+  .date li>.bottone{margin-top:0;margin-left:8px}
   .info{grid-template-columns:repeat(4,1fr)}
   .prenota{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px}
   .prenota .titolo-modulo{grid-column:1 / -1}
