@@ -24,11 +24,12 @@
   var fusoUtente = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   function f(d, o) { return new Intl.DateTimeFormat('en-GB', o).format(d); }
   function ora(d, tz) { return new Intl.DateTimeFormat('en-US', {hour: 'numeric', minute: '2-digit', timeZone: tz}).format(d); }
+  /* Prezzi (Mattia 20/12): pieno €169; early bird €149 fino al 10 gennaio 2027; waitlist €135. Online li decide il CRM. */
+  var FINE_EARLY = new Date('2027-01-10T23:59:59+01:00');
   function prezzo(x) {
-    var restano = x.posti - x.presi;
-    if (WAITLIST) return {ora: 135, prima: 149, nota: 'Waitlist price, valid for 48 hours'};
-    if (restano <= 2) return {ora: 169, nota: 'Last ' + restano + (restano === 1 ? ' place' : ' places')};
-    return {ora: 149, nota: 'Next: €169 for the last 2 places'};
+    if (WAITLIST) return {ora: 135, prima: 169, nota: 'Waitlist price, valid for 48 hours'};
+    if (new Date() <= FINE_EARLY) return {ora: 149, prima: 169, nota: 'Early bird until 10 January'};
+    return {ora: 169, nota: ''};
   }
   el.innerHTML = DATE.map(function (x) {
     var d = new Date(x.inizio), restano = x.posti - x.presi, p = prezzo(x), finito = restano <= 0;
@@ -45,7 +46,15 @@
       '<div class="pagamento" hidden><p class="riepilogo-breve">' + f(d, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome'}) + ' · ' + cet + ' · <b>€' + p.ora + '</b></p>' +
       '<div class="pagamento-stripe"></div></div>' +
       '</li>';
-  }).join('');
+  }).join('') +
+    /* one to one con Emi, €249: si paga qui, il giorno lo fissano insieme per email */
+    '<li class="uno" data-id="one-to-one">' +
+      '<span class="data-quando">One to one with Emi<small>Private, live online · 90 min · on a date that suits you</small></span>' +
+      '<span class="data-prezzo">€249<small>Emi will write to you to set the day</small></span>' +
+      '<button class="bottone scegli" type="button" aria-expanded="false">' + TESTO + '</button>' +
+      '<div class="pagamento" hidden><p class="riepilogo-breve">One to one with Emi · <b>€249</b></p>' +
+      '<div class="pagamento-stripe"></div></div>' +
+    '</li>';
   /* scegli una data: si apre il pagamento sotto, le altre si attenuano */
   function apri(b) {
     var li = b.closest('li'), aperta = li.classList.contains('scelta');
@@ -133,6 +142,10 @@
   /* ritorno da Stripe dopo il pagamento */
   if (/[?&]pagato=/.test(location.search)) {
     var g = document.getElementById('pagato');
+    if (g && /[?&]tipo=uno/.test(location.search)) {
+      g.querySelector('.lead').textContent = 'Thank you, your one to one is booked.';
+      g.querySelector('.testo').innerHTML = 'Emi will write to you within two days to choose the date together. Any question: <a href="mailto:emi@emibiolab.com">emi@emibiolab.com</a>';
+    }
     if (g) { g.hidden = false; el.hidden = true; setTimeout(function () { g.scrollIntoView({block: 'center'}); }, 300); }
   }
 })();
