@@ -42,12 +42,7 @@
               : '<button class="bottone scegli" type="button" aria-expanded="false">' + TESTO + '</button>') +
       '<div class="posti" style="--fatto:' + Math.round(x.presi / x.posti * 100) + '%"><i></i></div>' +
       '<p class="posti-testo">' + (finito ? 'Sold out' : restano + (restano === 1 ? ' place' : ' places') + ' left of ' + x.posti) + '</p>' +
-      '<div class="pagamento" hidden><dl class="riepilogo">' +
-        '<div><dt>Workshop</dt><dd>Algi Yarn, live online</dd></div>' +
-        '<div><dt>Date</dt><dd>' + f(d, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome'}) + ', ' + cet + mio + '</dd></div>' +
-        '<div><dt>Included</dt><dd>90 minutes plus open Q&amp;A, workshop PDF, materials list, email support</dd></div>' +
-        '<div class="totale"><dt>Total</dt><dd>' + (p.prima ? '<s>€' + p.prima + '</s> ' : '') + '€' + p.ora + '</dd></div>' +
-        '</dl><p class="pagamento-titolo">Your details and payment</p>' +
+      '<div class="pagamento" hidden><p class="riepilogo-breve">' + f(d, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome'}) + ' · ' + cet + ' · <b>€' + p.ora + '</b></p>' +
       '<div class="pagamento-stripe"></div></div>' +
       '</li>';
   }).join('');

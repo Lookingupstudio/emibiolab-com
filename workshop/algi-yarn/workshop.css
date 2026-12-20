@@ -114,3 +114,4 @@
 @media (prefers-reduced-motion:reduce){
   .striscia{height:auto}.striscia-fissa{position:static;height:auto;overflow-x:auto}
 }
+.riepilogo-breve{font-size:15px;color:var(--tenue);padding-bottom:4px}.riepilogo-breve b{font-weight:400;color:var(--chiaro)}
