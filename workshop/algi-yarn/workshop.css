@@ -90,3 +90,15 @@
 .pagamento-stato.errore{color:var(--chiaro)}
 .pagamento-stato a{color:inherit}
 .pagato{padding:10px 0 30px}
+/* pagamento piu' chiaro (Mattia 20/12) */
+.passi{list-style:none;max-width:40em;margin:0 0 28px;display:grid;gap:10px}
+.passi li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--testo)}
+.passi b{font-weight:400;color:var(--accento)}
+.riepilogo div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.riepilogo dt{color:var(--tenue);font-size:13px;padding-top:2px}
+.riepilogo dd{color:var(--chiaro)}
+.riepilogo .totale dd{font-size:22px}
+.riepilogo s{color:var(--tenue);font-size:16px;margin-right:6px}
+.pagamento-titolo{margin-top:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accento)}
+.pagamento-stripe{padding:16px 0 30px}
+.sicuro a{color:inherit}
