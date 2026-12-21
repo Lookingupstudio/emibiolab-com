@@ -31,12 +31,12 @@
     if (new Date() <= FINE_EARLY) return {ora: 149, prima: 169, nota: 'Early bird until 10 January'};
     return {ora: 169, nota: ''};
   }
-  el.innerHTML = DATE.map(function (x) {
+  el.innerHTML = DATE.map(function (x, n) {
     var d = new Date(x.inizio), restano = x.posti - x.presi, p = prezzo(x), finito = restano <= 0;
     var cet = ora(d, 'Europe/Rome') + ' CET';
     var mio = fusoUtente && fusoUtente !== 'Europe/Rome' ? ' · ' + ora(d, fusoUtente) + ' your time' : '';
     return '<li class="' + (finito ? 'finita' : '') + '" data-id="' + x.id + '">' +
-      '<span class="data-quando">' + f(d, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome'}) +
+      '<span class="data-quando"><small class="sessione">Session 0' + (n + 1) + '</small>' + f(d, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome'}) +
       '<small>' + cet + mio + ' · 90 min</small></span>' +
       '<span class="data-prezzo">' + (finito ? '' : (p.prima ? '<s>€' + p.prima + '</s> ' : '') + '€' + p.ora + '<small>' + p.nota + '</small>') + '</span>' +
       (finito ? '<a class="bottone chiaro" href="../../waitlist/#join">Join the waitlist <i>→</i></a>'
@@ -137,6 +137,15 @@
     if (appena) { appena = false; return; }
     /* Invio da tastiera (detail 0) oppure "Close": subito */
     if (e.detail === 0 || b.getAttribute('aria-expanded') === 'true') apri(b);
+  });
+
+  /* dalle sessioni in alto: scende alla data e la mette in evidenza */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-sessione]'); if (!a) return;
+    var li = el.querySelector('li[data-id="' + a.getAttribute('data-sessione') + '"]'); if (!li) return;
+    e.preventDefault();
+    li.scrollIntoView({behavior: 'smooth', block: 'center'});
+    li.classList.remove('evidenzia'); void li.offsetWidth; li.classList.add('evidenzia');
   });
 
   /* ritorno da Stripe dopo il pagamento */
